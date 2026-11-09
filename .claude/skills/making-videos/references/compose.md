@@ -2,7 +2,7 @@
 
 Promos, explainers and terminal tutorials drawn in code and cued to the voice. Copy `templates/remotion/` into `~/Videos/<project>/src/film/`. Its `README.md` has the commands to set it up, preview, render and type-check it, and the mistakes that broke renders before.
 
-For a math-style explainer, the pi skill at `~/.pi/agent/skills/catchup-video` is a Manim toolkit. The user picked its look.
+For a math-style explainer, the pi skill at `~/Projects/old-pi/agent/skills/catchup-video` is a Manim toolkit. The user picked its look.
 
 ## Cue to the voice
 

@@ -136,7 +136,8 @@
   },
   "enabledPlugins": {
     "cc-plugin-telemetry@builtin": false,
-    "pstack@cursor-plugins": true
+    "pstack@cursor-plugins": true,
+    "slack@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "cursor-plugins": {
