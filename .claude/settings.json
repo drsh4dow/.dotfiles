@@ -11,7 +11,17 @@
     "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT": "https://otlp.datadoghq.com/v1/metrics",
     "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT": "https://otlp.datadoghq.com/v1/logs",
     "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "delta",
-    "OTEL_RESOURCE_ATTRIBUTES": "deployment.environment=workstation,team=engineering"
+    "OTEL_RESOURCE_ATTRIBUTES": "deployment.environment=workstation,team=engineering",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:47411",
+    "ANTHROPIC_CUSTOM_MODEL_OPTION": "phi/auto",
+    "ANTHROPIC_CUSTOM_MODEL_OPTION_NAME": "PHI auto",
+    "ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION": "Your subscription, with PHI withheld behind handles",
+    "CLAUDE_CODE_GATEWAY_HINT_HEADERS": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "no_proxy": "127.0.0.1:47411",
+    "PHI_ROUTER_WROTE_no_proxy": "127.0.0.1:47411"
   },
   "attribution": {
     "commit": "",
@@ -25,7 +35,7 @@
     ],
     "defaultMode": "bypassPermissions"
   },
-  "model": "opus",
+  "model": "phi/auto",
   "skillOverrides": {
     "schedule": "off",
     "workflow-authoring": "off",
@@ -137,13 +147,22 @@
   "enabledPlugins": {
     "cc-plugin-telemetry@builtin": false,
     "pstack@cursor-plugins": true,
-    "slack@anthropic-plugin-directory": true
+    "slack@anthropic-plugin-directory": true,
+    "phi-router@phi-router": true
   },
   "extraKnownMarketplaces": {
     "cursor-plugins": {
       "source": {
         "source": "github",
         "repo": "cursor/plugins"
+      },
+      "autoUpdate": true
+    },
+    "phi-router": {
+      "source": {
+        "source": "github",
+        "repo": "drsh4dow/phi-router",
+        "ref": "release"
       },
       "autoUpdate": true
     }
