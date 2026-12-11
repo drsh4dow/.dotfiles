@@ -9,6 +9,10 @@ trap 'if [[ -n "$pending_link" ]]; then rm -f "$pending_link"; fi' EXIT
 
 link() {
   local target="$1" path="$2"
+  if [[ -e "$path" && ! -L "$path" ]] && [[ "$(realpath -- "$path")" == "$(realpath -- "$target")" ]]; then
+    echo "skip: $path already resolves to $target" >&2
+    return
+  fi
   pending_link="$(dirname "$path")/.$(basename "$path").new"
   ln -sfn "$target" "$pending_link"
 
