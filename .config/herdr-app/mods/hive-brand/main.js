@@ -1,6 +1,6 @@
-import { View, div, image, svg } from "gpui-kit";
+import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { theme, run, window, shared, setShared, layout } from "herdr";
+import { theme, settings, run, window, shared, setShared, layout } from "herdr";
 
 const BRAND_TITLE = "Hive";
 const BRAND_LOGO = "mods/hive-brand/logo.svg";
@@ -42,7 +42,7 @@ export default class HiveBrand extends View {
     return h_flex().size_full().bg(t.chrome).pl(collapsed ? 6 : 14).pr(10).gap(4).items_center().text_size(13.5)
       .when(macos && !window()?.fullscreen && !collapsed, el => el.pl(76))
       .when(!collapsed, el => el.child(h_flex().flex_1().gap(8).items_center()
-        .child(image(BRAND_LOGO).size(20).rounded(5))
+        .child(svg(BRAND_LOGO).size(20).flex_none().text_color(settings().dark ? "#c084fc" : "#882991"))
         .child(div().font_semibold().text_color(t.foreground).child(BRAND_TITLE))))
       .when(!collapsed, el => el.child(this.button("search", svg("mods/workspace-chrome/search.svg").size(15), () => run("mod.open", { name: "picker" }))))
       .when(!(collapsed && macos), el => el.child(this.button("sidebar-toggle", svg("mods/workspace-chrome/sidebar.svg").size(15), toggleSidebar)));
